@@ -1,0 +1,10 @@
+# Configuração para o Supabase CLI (supabase link / db push / functions deploy)
+project_id = "acompanhamento"
+
+[functions.convite]
+# endpoint público: o token de convite (256 bits, uso único, com validade) é a credencial
+verify_jwt = false
+
+[auth]
+# acesso somente por convite (também bloqueado no banco por trigger)
+enable_signup = false

@@ -1,0 +1,163 @@
+/* =====================================================================
+   Mesa KA · Performance — design tokens
+   Identidade herdada do Mesa KA (verde #1F6B4E, Sora + Inter),
+   modo claro e escuro, Liquid Glass reproduzido em CSS.
+   ===================================================================== */
+:root {
+  color-scheme: light;
+  --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Sora', var(--font-ui);
+
+  --bg: #f3f5f2;
+  --bg-grad-1: #e7efe9;
+  --bg-grad-2: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f6f8f6;
+  --surface-3: #ecf0ec;
+  --border: #e1e6e1;
+  --border-soft: #ebefeb;
+  --text: #16211b;
+  --text-dim: #55625a;
+  --text-faint: #7d8981;
+
+  --accent: #1f6b4e;
+  --accent-strong: #17553e;
+  --accent-soft: rgb(31 107 78 / 0.09);
+  --on-accent: #ffffff;
+
+  --green: #15925c;
+  --green-soft: rgb(21 146 92 / 0.1);
+  --amber: #b7700b;
+  --amber-soft: rgb(194 124 14 / 0.12);
+  --red: #c8344a;
+  --red-soft: rgb(210 58 80 / 0.1);
+  --blue: #2f7fb0;
+  --gold: #b7791f;
+
+  --chart-1: #13805a;
+  --chart-2: #2f84c6;
+  --chart-3: #b07f1f;
+  --chart-4: #7d5ba6;
+  --chart-5: #d2643a;
+  --chart-grid: rgb(22 33 27 / 0.07);
+  --chart-meta: #16211b;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 22px;
+  --radius-xl: 28px;
+
+  --shadow-card: 0 1px 2px rgb(22 33 27 / 0.04), 0 8px 24px -12px rgb(22 33 27 / 0.12);
+  --shadow-pop: 0 2px 6px rgb(22 33 27 / 0.06), 0 24px 60px -18px rgb(22 33 27 / 0.3);
+
+  /* Liquid Glass */
+  --glass-bg: rgb(255 255 255 / 0.62);
+  --glass-bg-strong: rgb(255 255 255 / 0.8);
+  --glass-border: rgb(255 255 255 / 0.75);
+  --glass-edge: rgb(22 33 27 / 0.08);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(22 33 27 / 0.04);
+  --glass-shadow: 0 10px 40px -12px rgb(22 33 27 / 0.28), 0 2px 8px rgb(22 33 27 / 0.06);
+  --glass-blur: blur(22px) saturate(180%);
+
+  --sidebar-w: 264px;
+  --topbar-h: 64px;
+  --tabbar-h: 64px;
+  --kb: 0px; /* altura do teclado virtual (atualizada via visualViewport) */
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  --t-fast: 140ms;
+  --t-med: 240ms;
+}
+
+:root[data-tema='escuro'],
+:root[data-tema='sistema'].sistema-escuro {
+  color-scheme: dark;
+  --bg: #0a0f1a;
+  --bg-grad-1: #0d1a17;
+  --bg-grad-2: #0e1424;
+  --surface: #121a2a;
+  --surface-2: #162034;
+  --surface-3: #1c2840;
+  --border: #26324c;
+  --border-soft: #1e2a42;
+  --text: #eaeefa;
+  --text-dim: #a2acc6;
+  --text-faint: #7c87a6;
+
+  --accent: #3fbf8a;
+  --accent-strong: #5fd3a0;
+  --accent-soft: rgb(63 191 138 / 0.14);
+  --on-accent: #06281b;
+
+  --green: #3ed59a;
+  --green-soft: rgb(62 213 154 / 0.13);
+  --amber: #f2b84b;
+  --amber-soft: rgb(242 184 75 / 0.14);
+  --red: #f26a7d;
+  --red-soft: rgb(240 87 107 / 0.15);
+  --blue: #5aaee0;
+
+  --chart-1: #2fa673;
+  --chart-2: #4a98d0;
+  --chart-3: #bd8a28;
+  --chart-4: #9a7bd0;
+  --chart-5: #df7547;
+  --chart-grid: rgb(234 238 250 / 0.08);
+  --chart-meta: #eaeefa;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 30px -14px rgb(0 0 0 / 0.55);
+  --shadow-pop: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+
+  --glass-bg: rgb(24 33 52 / 0.58);
+  --glass-bg-strong: rgb(24 33 52 / 0.82);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-edge: rgb(255 255 255 / 0.06);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.14), inset 0 -1px 0 rgb(0 0 0 / 0.2);
+  --glass-shadow: 0 12px 40px -10px rgb(0 0 0 / 0.6);
+}
+
+/* Acessibilidade: alto contraste / transparência reduzida -> superfícies sólidas */
+@media (prefers-contrast: more) {
+  :root {
+    --text-dim: #34403a;
+    --text-faint: #4c5850;
+    --border: #b9c3bb;
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
+    --glass-blur: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
+    --glass-blur: none;
+  }
+}
+:root.sem-transparencia {
+  --glass-bg: var(--surface);
+  --glass-bg-strong: var(--surface);
+  --glass-blur: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: var(--surface);
+    --glass-bg-strong: var(--surface);
+  }
+}
+
+/* Android: superfícies tonais (Material), sem forçar o vidro da Apple */
+:root[data-plataforma='android'] {
+  --glass-bg: color-mix(in srgb, var(--surface) 94%, var(--accent) 6%);
+  --glass-bg-strong: color-mix(in srgb, var(--surface) 96%, var(--accent) 4%);
+  --glass-blur: none;
+  --glass-highlight: none;
+  --glass-border: var(--border-soft);
+  --tabbar-h: 72px;
+}

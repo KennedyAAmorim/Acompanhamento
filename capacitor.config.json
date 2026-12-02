@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.mesaka.performance",
+  "appName": "Mesa KA",
+  "webDir": "dist",
+  "ios": { "contentInset": "never", "backgroundColor": "#f3f5f2" },
+  "android": { "backgroundColor": "#f3f5f2" }
+}

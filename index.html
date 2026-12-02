@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover: usa a tela inteira (notch / Dynamic Island) com safe areas no CSS;
+         interactive-widget: o teclado redimensiona o conteúdo no Android -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Acompanhamento de performance de vendas da equipe" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Mesa KA" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <title>Mesa KA · Performance</title>
+    <script>
+      // aplica tema antes da primeira pintura (evita "piscar")
+      try {
+        var t = localStorage.getItem('mka-perf-tema') || 'sistema'
+        var h = document.documentElement
+        h.dataset.tema = t
+        if (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches) h.classList.add('sistema-escuro')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <noscript>Ative o JavaScript para usar o Mesa KA · Performance.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
