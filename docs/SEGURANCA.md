@@ -56,3 +56,11 @@ Rodam num Postgres real (local e no CI) com os mesmos papéis do Supabase (`anon
 3. **Authentication › Emails › SMTP**: configure um SMTP próprio (Resend, SES, etc.) para o “Esqueci minha senha” chegar a qualquer e-mail. Sem isso, o Supabase só envia para membros da organização — use o link de redefinição gerado pelo admin.
 4. Ative proteção de senhas vazadas e senha mínima de 8 caracteres.
 5. Rode **Advisors › Security** após aplicar as migrações.
+
+## Testes de integração reais (`tests/integracao`)
+
+Rodam contra o projeto Supabase de verdade, usando só a chave publicável (o mesmo acesso do navegador): convite → criação de login → login; reuso de convite; cadastro público; RLS pela API (leitura, inserção, edição, exclusão, view); metas; auditoria; **tempo real** (o admin recebe o lançamento do vendedor em ~1,4 s e outro vendedor não recebe); redefinição de senha por link do admin; desativação; último admin. Última execução: 22/22. Os dados de teste são removidos ao final.
+
+## Avisos do Supabase Advisor que são intencionais
+
+`gerar_convite`, `revogar_convites`, `encerrar_sessoes`, `registrar_acesso`, `is_admin` e `meu_profile_id` são `SECURITY DEFINER` e chamáveis por usuários logados **de propósito**: as três primeiras recusam quem não é admin; `registrar_acesso` só altera o próprio último acesso; as duas últimas só devolvem informações do próprio usuário e são usadas pelas políticas de RLS.

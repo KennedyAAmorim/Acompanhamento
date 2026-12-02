@@ -5,6 +5,8 @@ O app é estático (HTML/JS/CSS) + Supabase. Endereço final no GitHub Pages:
 
 ## 1. Banco de dados (Supabase)
 
+> **Já feito neste projeto:** projeto `acompanhamento` (ref `wlwzfmrqxkvuszckakpg`, São Paulo) criado, migrações 100–500 aplicadas, Edge Function `convite` publicada e convite do primeiro administrador gerado. Os passos abaixo servem para recriar o ambiente.
+
 Use um projeto **separado** do Mesa KA anterior (não misture os dados).
 
 1. Crie o projeto em supabase.com (região `sa-east-1` / São Paulo).
@@ -35,9 +37,7 @@ O resultado é um token. Abra `https://<usuario>.github.io/Acompanhamento/#/conv
 ## 2. GitHub Pages (deploy automático)
 
 1. Repositório › **Settings › Pages › Build and deployment › Source: GitHub Actions**.
-2. **Settings › Secrets and variables › Actions › Variables** (são valores públicos):
-   - `VITE_SUPABASE_URL` = `https://<REF>.supabase.co`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY` = chave publicável (`sb_publishable_…`) em *Project Settings › API Keys*
+2. A URL e a chave publicável do Supabase ficam em `.env.production` (valores públicos; troque se mudar de projeto).
 3. Cada push na `main` roda tipos + testes (cálculo, RLS, interface) e, se tudo passar, publica.
 
 > GitHub Pages no plano gratuito exige repositório público. O código não contém segredos; os dados ficam protegidos no Supabase pela RLS. Se preferir repositório privado, use Vercel ou Netlify (mesmo build: `npm run build`, pasta `dist`, mesmas duas variáveis).

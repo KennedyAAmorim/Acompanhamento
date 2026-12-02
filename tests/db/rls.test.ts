@@ -70,16 +70,19 @@ beforeAll(async () => {
   const dir = join(root, 'supabase/migrations')
   for (const f of readdirSync(dir).sort()) await admin.query(readFileSync(join(dir, f), 'utf8'))
 
-  // usuários de auth (criados como "serviço", com origem convite)
-  for (const [u, e] of [[ids.uAdmin, 'admin@teste.invalid'], [ids.uA, 'a@teste.invalid'], [ids.uB, 'b@teste.invalid'], [ids.uInativo, 'x@teste.invalid']]) {
-    await admin.query(`insert into auth.users (id, email, raw_app_meta_data) values ($1, $2, '{"origem":"convite"}')`, [u, e])
+  // perfis + convites reservados (como a Edge Function faz) e então os logins
+  const ins = async (nome: string, email: string, papel: string) =>
+    (await admin.query(`insert into public.profiles (nome, email, papel) values ($1,$2,$3) returning id`, [nome, email, papel])).rows[0].id as string
+  ids.pAdmin = await ins('Supervisor Teste', 'admin@teste.invalid', 'admin')
+  ids.pA = await ins('Vendedor A', 'a@teste.invalid', 'vendedor')
+  ids.pB = await ins('Vendedor B', 'b@teste.invalid', 'vendedor')
+  ids.pInativo = await ins('Vendedor Inativo', 'x@teste.invalid', 'vendedor')
+  const pares: [string, string, string][] = [[ids.pAdmin, ids.uAdmin, 'admin@teste.invalid'], [ids.pA, ids.uA, 'a@teste.invalid'], [ids.pB, ids.uB, 'b@teste.invalid'], [ids.pInativo, ids.uInativo, 'x@teste.invalid']]
+  for (const [p, u, e] of pares) {
+    await admin.query(`insert into public.convites (profile_id, token_hash, expira_em, usado_em) values ($1, md5(random()::text), now() + interval '1 day', now())`, [p])
+    await admin.query(`insert into auth.users (id, email) values ($1, $2)`, [u, e])
+    await admin.query(`update public.profiles set user_id = $1 where id = $2`, [u, p])
   }
-  const ins = async (nome: string, email: string, papel: string, user: string) =>
-    (await admin.query(`insert into public.profiles (nome, email, papel, user_id) values ($1,$2,$3,$4) returning id`, [nome, email, papel, user])).rows[0].id as string
-  ids.pAdmin = await ins('Supervisor Teste', 'admin@teste.invalid', 'admin', ids.uAdmin)
-  ids.pA = await ins('Vendedor A', 'a@teste.invalid', 'vendedor', ids.uA)
-  ids.pB = await ins('Vendedor B', 'b@teste.invalid', 'vendedor', ids.uB)
-  ids.pInativo = await ins('Vendedor Inativo', 'x@teste.invalid', 'vendedor', ids.uInativo)
   await admin.query(`update public.profiles set ativo = false where id = $1`, [ids.pInativo])
   ids.cat = (await admin.query(`select id from public.categorias order by ordem limit 1`)).rows[0].id
 
@@ -231,6 +234,16 @@ describe('usuários inativos e anônimos', () => {
 
   it('cadastro público é bloqueado (somente convite)', async () => {
     const msg = await falha(admin.query(`insert into auth.users (email) values ('intruso@teste.invalid')`))
+    expect(msg).toMatch(/somente por convite/)
+    // nem mesmo com app_metadata forjado
+    const msg2 = await falha(admin.query(`insert into auth.users (email, raw_app_meta_data) values ('intruso2@teste.invalid', '{"origem":"convite"}')`))
+    expect(msg2).toMatch(/somente por convite/)
+  })
+
+  it('perfil com convite ainda NÃO reservado não permite criar login', async () => {
+    const p = (await admin.query(`insert into public.profiles (nome, email) values ('Pendente', 'pendente@teste.invalid') returning id`)).rows[0].id
+    await admin.query(`insert into public.convites (profile_id, token_hash, expira_em) values ($1, md5(random()::text), now() + interval '1 day')`, [p])
+    const msg = await falha(admin.query(`insert into auth.users (email) values ('pendente@teste.invalid')`))
     expect(msg).toMatch(/somente por convite/)
   })
 })

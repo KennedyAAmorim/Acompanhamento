@@ -116,7 +116,18 @@ Deno.serve(async (req) => {
       if (errRes) throw errRes
       if (!reservado?.length) return json(req, 410, { erro: 'Este link não está mais disponível.' })
 
-      const desfazer = () => admin.from('convites').update({ usado_em: null }).eq('id', c.id)
+      const desfazer = async () => {
+        await admin.from('convites').update({ usado_em: null }).eq('id', c.id)
+        if (definirEmail) await admin.from('profiles').update({ email: null }).eq('id', c.profile.id)
+      }
+      // primeiro admin: grava o e-mail antes, pois o banco só aceita login para e-mail com convite reservado
+      if (definirEmail) {
+        const { error: errEmail } = await admin.from('profiles').update({ email }).eq('id', c.profile.id)
+        if (errEmail) {
+          await admin.from('convites').update({ usado_em: null }).eq('id', c.id)
+          return json(req, 409, { erro: 'Este e-mail já está em uso. Use outro.' })
+        }
+      }
 
       if (c.tipo === 'acesso') {
         if (c.profile.user_id) {
@@ -137,9 +148,7 @@ Deno.serve(async (req) => {
             erro: jaExiste ? 'Já existe um login com este e-mail. Fale com o supervisor.' : 'Não foi possível criar o acesso. Tente novamente.',
           })
         }
-        const vinc: Record<string, string> = { user_id: criado.user.id }
-        if (definirEmail) vinc.email = email
-        const { error: errVinc } = await admin.from('profiles').update(vinc).eq('id', c.profile.id)
+        const { error: errVinc } = await admin.from('profiles').update({ user_id: criado.user.id }).eq('id', c.profile.id)
         if (errVinc) {
           await admin.auth.admin.deleteUser(criado.user.id)
           await desfazer()
